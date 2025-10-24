@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удивительный мир животных</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .slides-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            scroll-snap-type: x mandatory;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            scroll-snap-align: start;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        .slide-content {
+            max-width: 800px;
+            z-index: 2;
+            animation: fadeIn 1s ease-in;
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        p {
+            font-size: 1.4em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        ul {
+            text-align: left;
+            font-size: 1.3em;
+            margin: 20px 0;
+        }
+
+        li {
+            margin-bottom: 15px;
+            list-style-type: '🐾 ';
+        }
+
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .animal-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 100;
+        }
+
+        .progress {
+            height: 100%;
+            background: #ffd700;
+            width: 20%;
+            transition: width 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Фоны для разных слайдов */
+        .slide-1 { background: url('https://images.unsplash.com/photo-1546182990-dffeafbe841d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover; }
+        .slide-2 { background: url('https://images.unsplash.com/photo-1456926631375-92c8ce872def?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover; }
+        .slide-3 { background: url('https://images.unsplash.com/photo-1519066629447-267fffa62d4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover; }
+        .slide-4 { background: url('https://images.unsplash.com/photo-1550358864-518f202c02ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover; }
+        .slide-5 { background: url('https://images.unsplash.com/photo-1534567153574-2a12104e4b6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="slides-container" id="slidesContainer">
+        <!-- Слайд 1 -->
+        <div class="slide slide-1">
+            <div class="slide-content">
+                <h1>🐾 Удивительный мир животных</h1>
+                <p>Многообразие, приспособляемость и интересные факты</p>
+                <p style="margin-top: 50px; font-size: 1.2em;">Используйте стрелки для навигации</p>
+            </div>
+        </div>
+
+        <!-- Слайд 2 -->
+        <div class="slide slide-2">
+            <div class="slide-content">
+                <h2>🦁 Многообразие животного мира</h2>
+                <div class="animal-grid">
+                    <div class="animal-card">
+                        <h3>Млекопитающие</h3>
+                        <p>Вскармливают детенышей молоком</p>
+                        <p><em>Примеры: лев, кит, слон</em></p>
+                    </div>
+                    <div class="animal-card">
+                        <h3>Птицы</h3>
+                        <p>Имеют перья и откладывают яйца</p>
+                        <p><em>Примеры: орел, пингвин, колибри</em></p>
+                    </div>
+                    <div class="animal-card">
+                        <h3>Рыбы</h3>
+                        <p>Живут в воде, дышат жабрами</p>
+                        <p><em>Примеры: акула, лосось</em></p>
+                    </div>
+                    <div class="animal-card">
+                        <h3>Насекомые</h3>
+                        <p>Самая многочисленная группа</p>
+                        <p><em>Примеры: бабочка, муравей</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 3 -->
+        <div class="slide slide-3">
+            <div class="slide-content">
+                <h2>⚡ Суперспособности животных</h2>
+                <ul>
+                    <li><strong>Гепард:</strong> скорость до 110 км/ч</li>
+                    <li><strong>Колибри:</strong> умеет летать назад</li>
+                    <li><strong>Осьминог:</strong> меняет цвет и текстуру кожи</li>
+                    <li><strong>Слон:</strong> общается инфразвуком</li>
+                    <li><strong>Тихоходка:</strong> выживает в космосе</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Слайд 4 -->
+        <div class="slide slide-4">
+            <div class="slide-content">
+                <h2>🎭 Мастера маскировки</h2>
+                <div class="animal-grid">
+                    <div class="animal-card">
+                        <h3>Палочник</h3>
+                        <p>Похож на сухую ветку</p>
+                    </div>
+                    <div class="animal-card">
+                        <h3>Морской конек</h3>
+                        <p>Сливается с кораллами</p>
+                    </div>
+                    <div class="animal-card">
+                        <h3>Песец</h3>
+                        <p>Меняет цвет меха зимой</p>
+                    </div>
+                    <div class="animal-card">
+                        <h3>Леопард</h3>
+                        <p>Пятна помогают в листьях</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 5 -->
+        <div class="slide slide-5">
+            <div class="slide-content">
+                <h2>🌍 Защитим их вместе!</h2>
+                <p>Животные поддерживают баланс экосистем и делают нашу планету уникальной</p>
+                <ul style="text-align: center; list-style: none;">
+                    <li>✅ Сохраняем среду обитания</li>
+                    <li>✅ Боремся с браконьерством</li>
+                    <li>✅ Защищаем от изменения климата</li>
+                </ul>
+                <p style="margin-top: 30px; font-size: 1.6em; color: #ffd700;">
+                    Сохраним удивительный мир животных!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="prevSlide()">← Назад</button>
+        <button class="nav-btn" onclick="nextSlide()">Вперед →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progress = document.getElementById('progress');
+        const container = document.getElementById('slidesContainer');
+
+        function updateProgress() {
+            const progressWidth = ((currentSlide + 1) / totalSlides) * 100;
+            progress.style.width = `${progressWidth}%`;
+        }
+
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            container.scrollTo({
+                left: slideIndex * window.innerWidth,
+                behavior: 'smooth'
+            });
+            updateProgress();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                goToSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+
+        // Обработчики клавиатуры
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Обновление прогресс-бара при скролле
+        container.addEventListener('scroll', () => {
+            currentSlide = Math.round(container.scrollLeft / window.innerWidth);
+            updateProgress();
+        });
+
+        // Инициализация
+        updateProgress();
+    </script>
+</body>
+</html>
